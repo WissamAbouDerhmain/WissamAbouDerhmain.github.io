@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,11 +11,27 @@
   <meta property="og:description" content="Web applications with ASP.NET Core and Angular.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232455d6'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Wissam Abou derhmain","jobTitle":"Full-Stack Developer","email":"mailto:wissamasd2003@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Doha","addressCountry":"QA"}}
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Wissam Abou derhmain",
+      "jobTitle": "Full-Stack Developer",
+      "email": "mailto:wissamasd2003@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Doha",
+        "addressCountry": "QA"
+      }
+    }
   </script>
   <script>
     // Apply a saved theme before the page paints
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    try {
+      const t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.dataset.theme = t;
+      }
+    } catch {}
   </script>
   <style>
     /* ---------- Tokens ---------- */
@@ -31,63 +48,194 @@
       --space: clamp(3rem, 8vw, 5.5rem);
     }
     :root[data-theme="light"] { color-scheme: light; }
-    :root[data-theme="dark"]  { color-scheme: dark; }
-
+    :root[data-theme="dark"] { color-scheme: dark; }
     /* ---------- Base ---------- */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-    body { background: var(--bg); color: var(--text); font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
     a { color: var(--accent); }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
-    h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); letter-spacing: -0.03em; }
-    h2 { font-size: 1.7rem; margin-bottom: 1.5rem; }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    h1, h2, h3 {
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 1.5rem;
+    }
     h3 { font-size: 1.15rem; }
-    .wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+    .wrap {
+      width: min(100% - 2.5rem, 60rem);
+      margin-inline: auto;
+    }
     .muted { color: var(--muted); }
-    .skip { position: absolute; left: -999px; }
-    .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--surface); padding: .5rem 1rem; }
-
+    .skip {
+      position: absolute;
+      left: -999px;
+    }
+    .skip:focus {
+      left: 1rem;
+      top: 1rem;
+      z-index: 20;
+      background: var(--surface);
+      padding: .5rem 1rem;
+    }
     /* ---------- Header ---------- */
-    .topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-block: .75rem; }
-    nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; list-style: none; }
-    nav a { text-decoration: none; color: var(--text); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding-block: .75rem;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+    }
     nav a:hover { color: var(--accent); }
-    .toggle { font: inherit; font-size: .9rem; cursor: pointer; color: var(--text); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem; }
-
+    .toggle {
+      font: inherit;
+      font-size: .9rem;
+      cursor: pointer;
+      color: var(--text);
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .2rem .8rem;
+    }
     /* ---------- Components ---------- */
     section { padding-top: var(--space); }
-    .hero p.lead { font-size: 1.25rem; max-width: 36rem; margin-top: 1rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-    .btn { padding: .65rem 1.25rem; border: 1px solid var(--accent); border-radius: 10px; font-weight: 600; text-decoration: none; }
-    .btn-primary { background: var(--accent); color: var(--on-accent); }
-    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
-    .project { display: flex; flex-direction: column; gap: .75rem; transition: transform .2s, border-color .2s; }
-    .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .hero p.lead {
+      font-size: 1.25rem;
+      max-width: 36rem;
+      margin-top: 1rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+    .btn {
+      padding: .65rem 1.25rem;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .project {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      transition: transform .2s, border-color .2s;
+    }
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
     .featured { grid-column: 1 / -1; }
     .project ul:not(.tags) { padding-left: 1.2rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin-top: auto; }
-    .tags li { font-size: .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .75rem; }
-    .links { display: flex; gap: 1rem; font-weight: 600; }
-    a[href="#"] { display: none; } /* hides links you haven't filled in yet */
-    footer { margin-top: var(--space); padding-block: 2rem; border-top: 1px solid var(--line); font-size: .9rem; }
-
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      list-style: none;
+      margin-top: auto;
+    }
+    .tags li {
+      font-size: .8rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .1rem .75rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-weight: 600;
+    }
+    a[href="#"] { display: none; }
+    footer {
+      margin-top: var(--space);
+      padding-block: 2rem;
+      border-top: 1px solid var(--line);
+      font-size: .9rem;
+    }
     /* ---------- Motion ---------- */
     @supports (animation-timeline: view()) {
-      .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
-      @keyframes rise { from { opacity: 0; translate: 0 2rem; } }
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          translate: 0 2rem;
+        }
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
   <header class="topbar">
     <nav class="wrap" aria-label="Main">
       <a href="#main"><strong>Wissam</strong></a>
@@ -96,110 +244,213 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><button class="toggle" type="button" id="theme-toggle">Theme</button></li>
+        <li>
+          <button class="toggle" type="button" id="theme-toggle"
+            aria-pressed="false">
+            Theme
+          </button>
+        </li>
       </ul>
     </nav>
   </header>
-
   <main id="main" class="wrap">
+    <!-- HERO -->
     <section class="hero" aria-labelledby="name">
       <p class="muted">Full-Stack Developer · Doha, Qatar</p>
       <h1 id="name">Wissam Abou derhmain</h1>
-      <p class="lead">I build web applications with <strong>ASP.NET Core</strong> and <strong>Angular</strong>, from database design to the user interface.</p>
+      <p class="lead">
+        I build web applications with
+        <strong>ASP.NET Core</strong> and <strong>Angular</strong>,
+        from database design to the user interface.
+      </p>
       <div class="actions">
         <a class="btn btn-primary" href="#projects">See my work</a>
         <a class="btn" href="cv.pdf" download>Download CV</a>
       </div>
     </section>
-
+    <!-- PROJECTS -->
     <section id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
       <div class="grid">
+        <!-- E-COMMERCE -->
         <article class="card project featured reveal">
           <h3>E-Commerce Platform</h3>
           <p class="muted">2025 to present</p>
-          <p>An online store with payments and an admin panel.</p>
+          <p>
+            An online store with payments and an admin panel.
+          </p>
           <ul>
             <li>Microservices backend separating authentication, catalog, orders and payments</li>
             <li>Order lifecycle management and payment processing</li>
             <li>Admin panel for managing products, orders and user accounts</li>
           </ul>
-          <ul class="tags" aria-label="Technologies"><li>.NET 8</li><li>ASP.NET Core Web API</li><li>Angular</li><li>SQL Server</li><li>EF Core</li></ul>
-          <p class="links"><a href="#">Live demo</a><a href="#">Source code</a></p>
+          <ul class="tags" aria-label="Technologies">
+            <li>.NET 8</li>
+            <li>ASP.NET Core Web API</li>
+            <li>Angular</li>
+            <li>SQL Server</li>
+            <li>EF Core</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/WissamAbouDerhmain/ECommerceSystem"
+               target="_blank" rel="noopener noreferrer">
+              Backend / API
+            </a>
+            <a href="https://github.com/WissamAbouDerhmain/ECommerceClientSide"
+               target="_blank" rel="noopener noreferrer">
+              Client Side
+            </a>
+          </p>
         </article>
-
+        <!-- TRADING BOT -->
         <article class="card project featured reveal">
           <h3>Trading Platform and Automated Bot</h3>
           <p class="muted">2025 to present</p>
-          <p>Executes strategy-based trades so traders don't have to watch the market all day.</p>
+          <p>
+            Executes strategy-based trades so traders don't have to watch
+            the market all day.
+          </p>
           <ul>
             <li>FastAPI backend for trade execution, market data and multiple user accounts</li>
             <li>React dashboard with live charts, open positions and performance</li>
             <li>Paper trading and backtesting</li>
           </ul>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li></ul>
-          <p class="links"><a href="#">Live demo</a><a href="#">Source code</a></p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>PostgreSQL</li>
+            <li>React</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/WissamAbouDerhmain/TradingBot"
+               target="_blank" rel="noopener noreferrer">
+              Source Code
+            </a>
+          </p>
         </article>
-
+        <!-- DVLD -->
         <article class="card project reveal">
           <h3>Driving and Vehicle License Department</h3>
           <p class="muted">2024</p>
-          <p>Three-tier desktop system for license applications, renewals, driving tests, detention and release.</p>
-          <ul class="tags" aria-label="Technologies"><li>C#</li><li>WinForms</li><li>SQL Server</li><li>ADO.NET</li></ul>
-          <p class="links"><a href="#">Source code</a></p>
+          <p>
+            Three-tier desktop system for license applications, renewals,
+            driving tests, detention and release.
+          </p>
+          <ul class="tags" aria-label="Technologies">
+            <li>C#</li>
+            <li>WinForms</li>
+            <li>SQL Server</li>
+            <li>ADO.NET</li>
+          </ul>
+          <p class="links">
+            <a href="https://github.com/WissamAbouDerhmain/DVLD"
+               target="_blank" rel="noopener noreferrer">
+              Source Code
+            </a>
+          </p>
         </article>
-
+        <!-- BANK SYSTEM -->
         <article class="card project reveal">
           <h3>Bank System</h3>
           <p class="muted">2024</p>
-          <p>Account registration and creation, deposits, withdrawals and balance checks.</p>
-          <ul class="tags" aria-label="Technologies"><li>C++</li></ul>
-          <p class="links"><a href="#">Source code</a></p>
+          <p>
+            Account registration and creation, deposits,
+            withdrawals and balance checks.
+          </p>
+          <ul class="tags" aria-label="Technologies">
+            <li>C++</li>
+          </ul>
+          <p class="links">
+            <a href="#">Source Code</a>
+          </p>
         </article>
       </div>
     </section>
-
+    <!-- SKILLS -->
     <section id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">Skills</h2>
       <div class="grid">
-        <div class="card reveal"><h3>Backend</h3><p>C#, ASP.NET Core (Web API, MVC), EF Core, ADO.NET, Python, FastAPI</p></div>
-        <div class="card reveal"><h3>Frontend</h3><p>Angular, React, TypeScript, JavaScript, HTML, CSS, Bootstrap</p></div>
-        <div class="card reveal"><h3>Databases</h3><p>SQL Server, T-SQL, PostgreSQL, database design</p></div>
-        <div class="card reveal"><h3>Practices and tools</h3><p>Git, GitHub, REST APIs, Swagger, SOLID, design patterns</p></div>
+        <div class="card reveal">
+          <h3>Backend</h3>
+          <p>C#, ASP.NET Core (Web API, MVC), EF Core, ADO.NET, Python, FastAPI</p>
+        </div>
+        <div class="card reveal">
+          <h3>Frontend</h3>
+          <p>Angular, React, TypeScript, JavaScript, HTML, CSS, Bootstrap</p>
+        </div>
+        <div class="card reveal">
+          <h3>Databases</h3>
+          <p>SQL Server, T-SQL, PostgreSQL, database design</p>
+        </div>
+        <div class="card reveal">
+          <h3>Practices and tools</h3>
+          <p>Git, GitHub, REST APIs, Swagger, SOLID, design patterns</p>
+        </div>
       </div>
     </section>
-
+    <!-- ABOUT -->
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
-      <p>I enjoy solving practical problems and building software that is secure and easy to maintain. I studied Information Technology (BT3, 2023) at Mahaad Rashaya in Lebanon and have completed 27 programming courses, from data structures and algorithms to .NET and microservices.</p>
+      <p>
+        I enjoy solving practical problems and building software that is
+        secure and easy to maintain. I studied Information Technology
+        (BT3, 2023) at Mahaad Rashaya in Lebanon and have completed
+        27 programming courses, from data structures and algorithms
+        to .NET and microservices.
+      </p>
       <p class="muted">Arabic (native), English (fluent)</p>
     </section>
-
+    <!-- CONTACT -->
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p>Have a role or a project in mind? I'd be glad to hear from you.</p>
+      <p>
+        Have a role or a project in mind? I'd be glad to hear from you.
+      </p>
       <div class="actions">
-        <a class="btn btn-primary" href="mailto:wissamasd2003@gmail.com">Email me</a>
-        <a class="btn" href="#">GitHub</a>
+        <a class="btn btn-primary"
+           href="mailto:wissamasd2003@gmail.com">
+          Email me
+        </a>
+        <a class="btn"
+           href="https://github.com/WissamAbouDerhmain"
+           target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
         <a class="btn" href="#">LinkedIn</a>
       </div>
     </section>
   </main>
-
+  <!-- FOOTER -->
   <footer>
-    <p class="wrap muted">© <span id="year">2026</span> Wissam Abou derhmain</p>
+    <p class="wrap muted">
+      © <span id="year">2026</span> Wissam Abou derhmain
+    </p>
   </footer>
-
+  <!-- JAVASCRIPT -->
   <script>
     const root = document.documentElement;
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('theme-toggle').addEventListener('click', () => {
+    const themeToggle = document.getElementById('theme-toggle');
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+    function updateThemeButton() {
+      const isDark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.textContent = isDark ? 'Dark mode' : 'Light mode';
+    }
+    updateThemeButton();
+    themeToggle.addEventListener('click', () => {
       const dark = root.dataset.theme
         ? root.dataset.theme === 'dark'
         : matchMedia('(prefers-color-scheme: dark)').matches;
       root.dataset.theme = dark ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch {}
+      updateThemeButton();
     });
   </script>
 </body>
 </html>
+
